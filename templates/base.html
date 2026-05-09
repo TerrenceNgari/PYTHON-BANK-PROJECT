@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}PyBank{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plh7eecAllTWd+M7/a5xFzNVHLnSg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-brand">
+    <i class="fa-solid fa-building-columns"></i> PyBank
+  </div>
+  {% if session.user_id %}
+  <ul class="nav-links">
+    <li><a href="{{ url_for('dashboard') }}"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+    <li><a href="{{ url_for('deposit') }}"><i class="fa-solid fa-arrow-down-to-line"></i> Deposit</a></li>
+    <li><a href="{{ url_for('withdraw') }}"><i class="fa-solid fa-arrow-up-from-line"></i> Withdraw</a></li>
+    <li><a href="{{ url_for('transfer') }}"><i class="fa-solid fa-arrow-right-arrow-left"></i> Transfer</a></li>
+    <li><a href="{{ url_for('transactions') }}"><i class="fa-solid fa-clock-rotate-left"></i> History</a></li>
+    <li><a href="{{ url_for('profile') }}"><i class="fa-solid fa-user"></i> Profile</a></li>
+    <li><a href="{{ url_for('logout') }}" class="btn-logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+  </ul>
+  {% else %}
+  <ul class="nav-links">
+    <li><a href="{{ url_for('login') }}">Login</a></li>
+    <li><a href="{{ url_for('register') }}" class="btn-nav">Open Account</a></li>
+  </ul>
+  {% endif %}
+</nav>
+
+<!-- Flash messages -->
+<div class="flash-container">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }}">
+        {{ message }}
+        <span class="alert-close" onclick="this.parentElement.remove()">&times;</span>
+      </div>
+    {% endfor %}
+  {% endwith %}
+</div>
+
+<!-- Main content -->
+<main class="main-content">
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <p>&copy; {{ now.year }} PyBank &mdash; Secure Online Banking</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

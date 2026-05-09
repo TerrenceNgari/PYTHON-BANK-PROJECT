@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Dashboard – PyBank{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h2>Welcome back, {{ session.user_name.split()[0] }}!</h2>
+  <p class="sub">Here's your account summary</p>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card primary">
+    <div class="stat-icon"><i class="fa-solid fa-wallet"></i></div>
+    <div class="stat-info">
+      <span class="stat-label">Current Balance</span>
+      <span class="stat-value">${{ "%.2f"|format(account["balance"]) }}</span>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon"><i class="fa-solid fa-hashtag"></i></div>
+    <div class="stat-info">
+      <span class="stat-label">Account Number</span>
+      <span class="stat-value mono">{{ account["account_no"] }}</span>
+    </div>
+  </div>
+</div>
+
+<div class="action-grid">
+  <a href="{{ url_for('deposit') }}" class="action-card">
+    <i class="fa-solid fa-arrow-down-to-line"></i>
+    <span>Deposit</span>
+  </a>
+  <a href="{{ url_for('withdraw') }}" class="action-card">
+    <i class="fa-solid fa-arrow-up-from-line"></i>
+    <span>Withdraw</span>
+  </a>
+  <a href="{{ url_for('transfer') }}" class="action-card">
+    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+    <span>Transfer</span>
+  </a>
+  <a href="{{ url_for('transactions') }}" class="action-card">
+    <i class="fa-solid fa-clock-rotate-left"></i>
+    <span>History</span>
+  </a>
+</div>
+
+<div class="section-card">
+  <div class="section-header">
+    <h3>Recent Transactions</h3>
+    <a href="{{ url_for('transactions') }}" class="link-sm">View all &rarr;</a>
+  </div>
+  {% if transactions %}
+  <table class="tx-table">
+    <thead>
+      <tr><th>Type</th><th>Description</th><th>Amount</th><th>Date</th></tr>
+    </thead>
+    <tbody>
+      {% for tx in transactions %}
+      <tr>
+        <td>
+          <span class="badge badge-{{ 'green' if tx['type'] in ['Deposit','Transfer In'] else 'red' }}">
+            {{ tx["type"] }}
+          </span>
+        </td>
+        <td>{{ tx["description"] }}</td>
+        <td class="{{ 'tx-credit' if tx['type'] in ['Deposit','Transfer In'] else 'tx-debit' }}">
+          {{ '+' if tx['type'] in ['Deposit','Transfer In'] else '-' }}${{ "%.2f"|format(tx["amount"]) }}
+        </td>
+        <td>{{ tx["created_at"] }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty-msg">No transactions yet. Make your first deposit!</p>
+  {% endif %}
+</div>
+{% endblock %}

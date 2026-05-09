@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Transaction History – PyBank{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h2>Transaction History</h2>
+  <p class="sub">Account: <span class="mono">{{ account["account_no"] }}</span></p>
+</div>
+
+<div class="section-card">
+  {% if transactions %}
+  <table class="tx-table">
+    <thead>
+      <tr><th>#</th><th>Type</th><th>Description</th><th>Amount</th><th>Date & Time</th></tr>
+    </thead>
+    <tbody>
+      {% for tx in transactions %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td>
+          <span class="badge badge-{{ 'green' if tx['type'] in ['Deposit','Transfer In'] else 'red' }}">
+            {{ tx["type"] }}
+          </span>
+        </td>
+        <td>{{ tx["description"] }}</td>
+        <td class="{{ 'tx-credit' if tx['type'] in ['Deposit','Transfer In'] else 'tx-debit' }}">
+          {{ '+' if tx['type'] in ['Deposit','Transfer In'] else '-' }}${{ "%.2f"|format(tx["amount"]) }}
+        </td>
+        <td>{{ tx["created_at"] }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty-msg">No transactions to display yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

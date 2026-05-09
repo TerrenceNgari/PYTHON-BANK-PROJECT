@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Transfer – PyBank{% endblock %}
+{% block content %}
+<div class="auth-container">
+  <div class="auth-card">
+    <h2><i class="fa-solid fa-arrow-right-arrow-left" style="color:#3b82f6"></i> Transfer Funds</h2>
+    <p class="balance-hint">Current balance: <strong>${{ "%.2f"|format(account["balance"]) }}</strong></p>
+    <form method="POST" action="{{ url_for('transfer') }}">
+      <div class="form-group">
+        <label for="account_no">Recipient Account Number</label>
+        <input type="text" id="account_no" name="account_no" placeholder="ACC0000000000" required />
+      </div>
+      <div class="form-group">
+        <label for="amount">Amount ($)</label>
+        <input type="number" id="amount" name="amount" min="0.01" step="0.01"
+               max="{{ account['balance'] }}" placeholder="0.00" required />
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Send Transfer</button>
+      <a href="{{ url_for('dashboard') }}" class="btn btn-outline btn-block mt-sm">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}
